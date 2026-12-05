@@ -2,7 +2,7 @@
 import Detail from '../../layouts/Detail.astro';
 import { getDetails } from '../../content/details';
 export function getStaticPaths() {
-  return getDetails('projects').map(entry => ({ params: { slug: entry.item.slug }, props: { entry } }));
+  return getDetails().map(entry => ({ params: { slug: entry.item.slug }, props: { entry } }));
 }
 const { entry } = Astro.props;
 ---

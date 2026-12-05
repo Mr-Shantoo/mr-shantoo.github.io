@@ -1,7 +1,6 @@
 ---
 import Base from './Base.astro';
 import Nav from '../components/Nav.astro';
-import FlowDiagram from '../components/FlowDiagram.astro';
 import LocalFigure from '../components/LocalFigure.astro';
 import site from '../content/site';
 import { getDetails, type DetailEntry } from '../content/details';
@@ -9,18 +8,17 @@ interface Props { entry: DetailEntry }
 const { entry } = Astro.props;
 const { item, group, number } = entry;
 const detail = item.detail;
-const peers = getDetails(group);
+const peers = getDetails();
 const index = peers.findIndex(peer => peer.item.slug === item.slug);
 const previous = peers[index - 1];
 const next = peers[index + 1];
 const labels = site.detailLabels;
-const back = group === 'research' ? labels.backResearch : labels.backProjects;
+const back = labels.backProjects;
 const headerLabels = labels[group];
 const sections = [
   { key: 'problem', text: detail.problem }, { key: 'approach', text: detail.approach },
-  { key: 'blueprint', hasFlow: !!detail.flow?.some(step => step.label) || !!detail.flowGroups?.some(flow => flow.steps.some(step => step.label)) },
   { key: 'evidence', text: detail.evidence }, { key: 'limits', text: detail.limits }, { key: 'contribution', text: detail.contribution },
-].filter(section => section.text || section.hasFlow);
+].filter(section => section.text);
 ---
 <Base title={`${item.title} | ${site.meta.title}`} description={detail.problem || item.title} canonicalPath={entry.url}>
   <Nav />
@@ -42,16 +40,9 @@ const sections = [
         {detail.source.kind === 'public' && detail.source.url ? <a class="text-link" href={detail.source.url} rel="noopener">{labels.publicSource}</a> : detail.source.kind === 'private' ? labels.privateSource : null}
       </dd></div>}
     </dl>
-    {sections.map(section => <section class:list={['detail-section', { 'blueprint-section': section.key === 'blueprint' }]} aria-labelledby={`detail-${section.key}`} data-section={section.key}>
+    {sections.map(section => <section class="detail-section" aria-labelledby={`detail-${section.key}`} data-section={section.key}>
       <h2 id={`detail-${section.key}`} class="theme-fixed-label"><span class="l-day">{labels.headings[section.key].day}</span><span class="l-night">{labels.headings[section.key].night}</span></h2>
       {section.text && <p>{section.text}</p>}
-      {section.hasFlow && <div class="blueprint-panel">
-        {detail.flow?.length > 0 && <FlowDiagram steps={detail.flow} label={labels.headings.blueprint.day} />}
-        {detail.flowGroups?.filter(flow => flow.steps.some(step => step.label)).map(flow => <div class="flow-group">
-          {flow.title && <h3>{flow.title}</h3>}
-          <FlowDiagram steps={flow.steps} label={flow.title || labels.headings.blueprint.day} />
-        </div>)}
-      </div>}
     </section>)}
     {detail.preview && <LocalFigure image={detail.preview} />}
     {detail.gallery?.map(image => <LocalFigure image={image} />)}

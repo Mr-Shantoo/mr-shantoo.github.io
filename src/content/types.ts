@@ -2,12 +2,10 @@ export interface ThemeLabels { day: string; night: string }
 export interface LocalImage {
   src: string; alt: string; captionType: 'actual-screenshot' | 'illustrative' | 'diagram'; caption?: string;
 }
-export interface FlowStep { label: string; note?: string }
 export interface Detail {
   enabled: boolean; reviewed: boolean; role?: string; status?: string;
   source?: { kind: 'private' } | { kind: 'public'; url: string };
   tags?: string[]; problem?: string; approach?: string; evidence?: string; limits?: string; contribution?: string;
-  flow?: FlowStep[]; flowGroups?: { title: string; steps: FlowStep[] }[];
   preview?: LocalImage | null; gallery?: LocalImage[];
 }
 export interface SectionBase extends ThemeLabels { id: string; type: string }

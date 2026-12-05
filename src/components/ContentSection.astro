@@ -10,7 +10,6 @@ const { section, number } = Astro.props;
 <section class:list={['content-section', `section-${section.type}`]} id={section.id} aria-labelledby={`${section.id}-heading`}>
   <SectionHeading id={section.id} number={number} day={section.day} night={section.night} />
   <div class="section-body">
-    {section.type === 'about' && <div class="prose">{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>}
     {section.type === 'research' && <div class="research-list">
       {section.items.map((item, index) => <ResearchCard item={item} number={index + 1} />)}
     </div>}

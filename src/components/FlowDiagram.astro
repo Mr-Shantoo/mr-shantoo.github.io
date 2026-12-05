@@ -1,9 +1,0 @@
----
-import type { FlowStep } from '../content/types';
-interface Props { steps: FlowStep[]; label: string }
-const { steps, label } = Astro.props;
-const visibleSteps = steps.filter(step => step.label);
----
-{visibleSteps.length > 0 && <ol class="flow-steps" aria-label={label}>
-  {visibleSteps.map(step => <li><span class="flow-label">{step.label}</span>{step.note && <small>{step.note}</small>}</li>)}
-</ol>}
