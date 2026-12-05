@@ -3,12 +3,13 @@ import site from '../content/site';
 import ThemeToggle from './ThemeToggle.astro';
 import CvLink from './CvLink.astro';
 const homePrefix = Astro.url.pathname === '/' ? '' : '/';
+const initialSection = site.sections.find(section => homePrefix && Astro.url.pathname.startsWith(`/${section.id}/`)) || site.sections[0];
 ---
 <header class="site-header" data-hero-active={homePrefix === '' ? 'true' : undefined}>
   <div class="nav-shell">
     <a class="wordmark" href={`${homePrefix}#main`}>{site.wordmark}</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" disabled>
-      <span>{site.menu}</span><span class="menu-icon" aria-hidden="true"></span>
+    <button class="menu-toggle" type="button" aria-label={`${site.menu}: ${initialSection.day}`} data-menu-label={site.menu} aria-expanded="false" aria-controls="primary-nav" disabled>
+      <span class="menu-current">{initialSection.day}</span><span class="menu-icon" aria-hidden="true"></span>
     </button>
     <nav id="primary-nav" aria-label={site.navigationLabel}>
       <div class="nav-links">
@@ -57,6 +58,12 @@ const homePrefix = Astro.url.pathname === '/' ? '' : '/';
         for (const entry of sectionLinks) {
           if (entry === current) entry.link.setAttribute('aria-current', 'location');
           else entry.link.removeAttribute('aria-current');
+        }
+        const label = current.link.querySelector('.l-day')?.textContent?.trim();
+        const menuLabel = menu.querySelector('.menu-current');
+        if (label && menuLabel) {
+          menuLabel.textContent = label;
+          menu.setAttribute('aria-label', `${menu.dataset.menuLabel}: ${label}`);
         }
       };
       const scheduleUpdate = () => {

@@ -88,6 +88,7 @@
 .copy-feedback { flex-basis: 100%; min-height: 1.5em; font: 400 var(--text-meta)/var(--leading-meta) var(--font-mono); color: var(--secondary-ink); }
 .contact-profiles { gap: var(--space-6); margin-top: var(--space-2); font-size: var(--text-support); }
 .contact-profiles a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact-cv { display: none; }
 .site-footer { padding: 0; }
 .footer-scene { height: 128px; overflow: hidden; pointer-events: none; content-visibility: auto; contain-intrinsic-size: auto 128px; }
 .footer-art { position: relative; height: 100%; opacity: .16; background-size: max(1200px, 100%) auto; background-position: right bottom; }
@@ -112,7 +113,10 @@
   .academic-profile { grid-template-columns: 1fr; }
   .academic-grade { padding-left: 0; border-left: 0; }
 }
-@media (max-width: 679px) { .project-grid { grid-template-columns: 1fr; grid-auto-rows: auto; } }
+@media (max-width: 679px) {
+  .project-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .contact-cv { display: block; margin-top: var(--space-6); }
+}
 @media (max-width: 559px) {
   .skills-grid, .coursework-list { grid-template-columns: 1fr; }
   .education-content { padding: var(--space-6); }
