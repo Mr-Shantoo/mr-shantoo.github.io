@@ -114,16 +114,17 @@ h1 { font: 700 var(--text-hero)/1.05 var(--font-display); letter-spacing: -.015e
   .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 599px) {
-  .nav-shell { gap: .25rem; }
-  .wordmark { font-size: 1.55rem; letter-spacing: .13em; }
-  .js .menu-toggle { gap: 6px; padding-inline: 4px; font-size: var(--text-meta); }
-  .menu-current { width: 7rem; }
+  .nav-shell { gap: .25rem; min-height: 64px; }
+  .js .nav-shell { flex-wrap: nowrap; }
+  .wordmark { flex-shrink: 0; margin-right: 0; font-size: clamp(1.125rem, 5.5vw, 1.4rem); letter-spacing: .08em; }
+  .js .menu-toggle { flex: 1; min-width: 0; justify-content: space-between; gap: 4px; padding-inline: 2px; font-size: var(--text-meta); }
+  .menu-current { min-width: 0; width: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .button.cv-button { font-size: var(--text-control); padding-inline: .75rem; }
-  .theme-controls { flex: 0 0 100%; justify-content: flex-end; padding-left: 0; border-left: 0; gap: 0; }
-  .theme-label { width: 3.1rem; font-size: var(--text-meta); }
+  .theme-controls { flex: 0 0 auto; padding-left: 0; border-left: 0; gap: 0; }
+  .theme-label { width: 2.3rem; font-size: var(--text-meta); }
   .theme-toggle { gap: 0; }
-  .theme-icon { width: 27px; flex-basis: 27px; }
+  .theme-icon { width: 22px; flex-basis: 22px; }
   .theme-auto { font-size: var(--text-meta); }
   .hero-content { padding-block: 32px 24px; }
   .eyebrow { font-size: var(--text-meta); letter-spacing: .025em; max-width: 20rem; }
