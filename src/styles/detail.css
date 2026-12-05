@@ -19,13 +19,15 @@
 .local-figure { margin: 48px 0; }
 .image-stage { overflow: hidden; background: var(--bg); border-radius: 4px; }
 .local-figure .image-stage img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; padding: clamp(20px, 3vw, 40px); }
-.image-stage[data-project='shesafe'] { background: var(--media-shesafe); }
-.image-stage[data-project='uniconnect'] { background: var(--media-uniconnect); }
+.image-stage[data-project='shesafe'] { background: var(--media-finvision); }
+.image-stage[data-project='uniconnect'] { background: var(--media-finvision); }
 .image-stage[data-project='finvision-ai'] { background: var(--media-finvision); }
 .local-figure .image-stage[data-project='finvision-ai'] img { padding: clamp(14px, 2vw, 24px); }
 .local-figure figcaption { display: grid; gap: 8px; padding-block: 16px; font-size: var(--text-control); }
 .card-figure { margin: 0; }
 .card-figure .image-stage { border-radius: 7px 7px 0 0; }
+.card-figure .image-stage img { padding: var(--space-6); }
+.card-figure .image-stage[data-project='finvision-ai'] img { padding: var(--space-6); }
 .card-figure figcaption { padding-inline: 20px; }
 .detail-pagination { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 80px; }
 .detail-pagination a { display: block; font-size: var(--text-control); line-height: 1.7; }
