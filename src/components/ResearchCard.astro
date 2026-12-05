@@ -1,15 +1,18 @@
 ---
 import site from '../content/site';
 import type { ResearchItem } from '../content/types';
-interface Props { item: ResearchItem; number: number; compact?: boolean }
-const { item, number, compact = false } = Astro.props;
+interface Props { item: ResearchItem; number: number; variant?: 'featured' | 'primary' | 'additional' }
+const { item, number, variant = 'primary' } = Astro.props;
 const separator = item.title.indexOf(': ');
 const title = separator < 0 ? item.title : item.title.slice(0, separator);
 const subtitle = separator < 0 ? undefined : item.title.slice(separator + 2);
 ---
-<article class:list={['research-card', { 'research-panel': !compact, 'research-compact-row': compact }]}>
+<article class:list={['research-card', `research-${variant}`]}>
   <div class="research-header">
-    <p class="mono-label research-label">{site.labels.research} / {String(number).padStart(2, '0')}</p>
+    <div class="research-identifiers">
+      <p class="mono-label research-label">{site.labels.research} / {String(number).padStart(2, '0')}</p>
+      {variant === 'featured' && <p class="mono-label">{site.labels.featuredResearch}</p>}
+    </div>
     {item.status && <span class="status-pill">{item.status}</span>}
   </div>
   <div class="research-title-block">
@@ -18,5 +21,8 @@ const subtitle = separator < 0 ? undefined : item.title.slice(separator + 2);
   </div>
   {item.venue && <p class="research-venue">{item.venue}</p>}
   {item.summary && <p class="research-summary">{item.summary}</p>}
+  {variant === 'featured' && item.scope?.length > 0 && <dl class="research-scope">
+    {item.scope.map(cell => <div><dt>{cell.label}</dt><dd>{cell.value}</dd></div>)}
+  </dl>}
   <ul class="stack-tags research-tags" role="list">{item.tags.map(tag => <li>{tag}</li>)}</ul>
 </article>

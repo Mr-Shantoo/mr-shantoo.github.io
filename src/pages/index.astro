@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import Footer from '../components/Footer.astro';
 import site, { personSchema } from '../content/site';
 import ContentSection from '../components/ContentSection.astro';
 ---
@@ -14,5 +15,5 @@ import ContentSection from '../components/ContentSection.astro';
       {site.sections.map((section, index) => section.type !== 'about' && <ContentSection section={section} number={index + 1} />)}
     </div>
   </main>
-  <footer class="site-footer content-width"><span>{site.footer.copyright}</span><a class="text-link" href="#top">{site.footer.backToTop}</a></footer>
+  <Footer />
 </Base>

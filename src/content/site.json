@@ -11,7 +11,9 @@
     "day": "DAY",
     "night": "NIGHT",
     "auto": "Auto",
-    "autoLabel": "Auto theme based on local time"
+    "autoLabel": "Auto theme based on local time",
+    "switchToDay": "Switch to day theme",
+    "switchToNight": "Switch to night theme"
   },
   "cv": {
     "ready": true,
@@ -37,7 +39,11 @@
   "facts": [
     {
       "label": "GRADUATING",
-      "value": "Feb 2027"
+      "source": "graduation"
+    },
+    {
+      "label": "CGPA",
+      "source": "cgpa"
     },
     {
       "label": "FOCUS",
@@ -50,6 +56,12 @@
   ],
   "labels": {
     "research": "RESEARCH",
+    "featuredResearch": "FEATURED RESEARCH",
+    "project": "PROJECT",
+    "viewProject": "View project",
+    "sourceCode": "Source code",
+    "cumulativeGpa": "Cumulative GPA",
+    "contactHeadline": "Let's connect.",
     "case": "CASE",
     "details": "View details →",
     "source": "Source",
@@ -109,6 +121,11 @@
             ]
           },
           "slug": "layer-by-layer",
+          "scope": [
+            { "value": "04", "label": "Defenses" },
+            { "value": "16", "label": "Configurations" },
+            { "value": "11", "label": "Attack scenarios" }
+          ],
           "detail": {
             "reviewed": false,
             "enabled": false
@@ -178,7 +195,7 @@
             "ESP32",
             "TinyML",
             "emlearn",
-            "Synthetic data"
+            "SDV"
           ],
           "summary": "RCAS, a carbon-aware scheduler for ESP32 river-monitoring nodes that defers non-urgent transmissions while keeping alerts reliable.",
           "slug": "carbon-aware-edge-intelligence",
@@ -502,7 +519,6 @@
           "Data Structures & Algorithms",
           "Artificial Intelligence",
           "Machine Learning",
-          "Data Mining",
           "Database Management Systems",
           "Software Engineering",
           "Digital Image processing"

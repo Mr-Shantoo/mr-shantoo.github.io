@@ -11,17 +11,20 @@ const { section, number } = Astro.props;
   <SectionHeading id={section.id} number={number} day={section.day} night={section.night} />
   <div class="section-body">
     {section.type === 'research' && <div class="research-list">
-      {section.items.map((item, index) => <ResearchCard item={item} number={index + 1} />)}
+      {section.items.map((item, index) => <ResearchCard item={item} number={index + 1} variant={index === 0 ? 'featured' : index < 3 ? 'primary' : 'additional'} />)}
     </div>}
     {section.type === 'projects' && <div class="project-grid">
-      {section.items.map(item => <article class="project-card">
+      {section.items.map((item, index) => <article class="project-card">
         {item.preview?.src && <LocalFigure image={item.preview} card />}
         <div class="project-content">
+          <p class="mono-label project-identifier">{site.labels.project} / {String(index + 1).padStart(2, '0')}</p>
           <h3>{item.detail?.enabled === true ? <a class="text-link" href={`/projects/${item.slug}/`}>{item.title}</a> : item.title}</h3>
           <p class="project-description">{item.description}</p>
-          <div class="project-status">{item.status && <span class="status-pill">{item.status}</span>}</div>
+          {item.status && <p class="project-status"><span class="status-pill">{item.status}</span></p>}
           <ul class="stack-tags" role="list">{item.tags.map(tag => <li>{tag}</li>)}</ul>
-          {item.public && item.repo && <a class="text-link project-source" href={item.repo}>{site.labels.source}<span class="sr-only">: {item.title}</span></a>}
+          <div class="project-actions">
+            {item.public && item.repo && <a class="text-link project-source" href={item.repo}>{site.labels.sourceCode}<span class="sr-only">: {item.title}</span></a>}
+          </div>
         </div>
       </article>)}
     </div>}
@@ -38,25 +41,24 @@ const { section, number } = Astro.props;
     {section.type === 'skills' && <div class="skills-grid">
       {section.groups.map(group => <div class="skill-card">
         <h3 class="mono-label">{group.heading}</h3>
-        <ul class="skill-tags" role="list">{group.skills.map(skill => <li>{skill}</li>)}</ul>
+        <ul class="skill-tags" role="list">{group.skills.map((skill, index) => <li>{skill}{index < group.skills.length - 1 ? ',' : ''}</li>)}</ul>
       </div>)}
     </div>}
-    {section.type === 'education' && <div class="education-content"><ol class="experience-timeline education-list" role="list">
-      {section.items.map(item => <li>
-        {item.dates && <p class="experience-date">{item.dates}</p>}
-        <div class="experience-content">
+    {section.type === 'education' && <div class="education-content">
+      {section.items.map(item => <div class="academic-profile">
+        <div class="academic-details experience-content">
           {item.qualification && <h3>{item.qualification}</h3>}
           {item.institution && <p class="experience-org">{item.institution}</p>}
-          {item.result && <p class="education-result">{item.result.split(/(\d+\.\d+)/).map((part, index) => index === 1 ? <strong>{part}</strong> : part)}</p>}
+          {item.dates && <p class="experience-date">{item.dates}</p>}
         </div>
-      </li>)}
-    </ol>
+        {item.result && <div class="academic-grade"><p class="mono-label">{site.labels.cumulativeGpa}</p><p class="education-result">{item.result.replace(/^CGPA\s+/, '').split(/(\d+\.\d+)/).map((part, index) => index === 1 ? <strong>{part}</strong> : part)}</p></div>}
+      </div>)}
       {section.coursework?.items.length > 0 && <div class="coursework" aria-labelledby="education-coursework-heading">
         <h3 id="education-coursework-heading">{section.coursework.title}</h3>
         <ul class="coursework-list">{section.coursework.items.map(course => <li>{course}</li>)}</ul>
       </div>}
     </div>}
-    {section.type === 'honors' && <ol class="experience-timeline honors-entries" role="list">
+    {section.type === 'honors' && <ol class="honors-entries" role="list">
       {section.items.map(item => <li>
         <div class="experience-content">
           {item.title && <h3>{item.title}</h3>}
@@ -65,6 +67,7 @@ const { section, number } = Astro.props;
       </li>)}
     </ol>}
     {section.type === 'contact' && <div class="contact-content">
+      <p class="contact-headline">{site.labels.contactHeadline}</p>
       <div class="email-row">
         {section.email && <a class="email-link text-link" id="contact-email" href={`mailto:${section.email}`}>{section.email}</a>}
         {section.email && <button class="copy-email" type="button" data-email={section.email} data-copied={site.labels.copied} data-select={site.labels.selectEmail} hidden>{site.labels.copy}</button>}
@@ -75,18 +78,3 @@ const { section, number } = Astro.props;
   </div>
 </section>
 <script src="../scripts/contact.js"></script>
-<style>
-  .education-result { margin: 0; font: 400 .8rem/1.8 var(--font-mono); color: var(--ink); }
-  .education-result strong { font: 600 clamp(1.75rem, 3vw, 2.25rem)/1.2 var(--font-body); margin-inline: .25rem; }
-  .coursework { margin-top: 32px; padding-left: 208px; }
-  .coursework h3 { margin: 0 0 16px; font: 600 1rem/1.5 var(--font-body); }
-  .coursework-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; margin: 0; padding-left: 18px; font-size: .9rem; }
-  @media (max-width: 767px) {
-    .coursework { padding-left: 24px; }
-    .coursework-list { grid-template-columns: 1fr; }
-  }
-  .honors-entries > li { display: block; padding-left: 24px; }
-  .honors-entries > li::before { left: 0; }
-  .honors-entries > li:not(:last-child)::after { left: 3px; }
-  .honors-detail { margin-bottom: 0; }
-</style>

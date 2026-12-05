@@ -12,6 +12,7 @@ export interface SectionBase extends ThemeLabels { id: string; type: string }
 export interface ResearchItem {
   title: string; status?: string; tags: string[]; slug: string; detail: Detail;
   venue?: string; summary?: string;
+  scope?: { value: string; label: string }[];
 }
 export interface ProjectItem {
   title: string; description: string; role: string; status?: string;
@@ -30,11 +31,11 @@ export type ContentSection =
 export interface SiteContent {
   meta: { title: string; description: string };
   wordmark: string; skipLink: string; navigationLabel: string; menu: string;
-  theme: ThemeLabels & { auto: string; autoLabel: string };
+  theme: ThemeLabels & { auto: string; autoLabel: string; switchToDay: string; switchToNight: string };
   cv: ThemeLabels & { ready: boolean; href: string; pending: string };
   hero: { label: string; heading: string; subtitle: string; text: string; projects: ThemeLabels; cv: ThemeLabels };
-  facts: { label: string; value: string }[];
-  labels: { research: string; case: string; details: string; source: string; role: string; copy: string; copied: string; selectEmail: string; captionPrefix: string };
+  facts: { label: string; value?: string; source?: 'graduation' | 'cgpa' }[];
+  labels: { research: string; featuredResearch: string; project: string; viewProject: string; sourceCode: string; cumulativeGpa: string; contactHeadline: string; case: string; details: string; source: string; role: string; copy: string; copied: string; selectEmail: string; captionPrefix: string };
   sections: ContentSection[];
   footer: { copyright: string; backToTop: string };
   todos: Record<string, string>;
