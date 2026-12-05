@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import site from '../content/site';
+---
+<Base title={`${site.notFound.title} | ${site.meta.title}`} description={site.notFound.description} canonicalPath="/404.html" noindex>
+  <Nav />
+  <main id="main" class="not-found content-width" tabindex="-1">
+    <p class="mono-label">{site.notFound.label}</p>
+    <h1>{site.notFound.title}</h1>
+    <p>{site.notFound.description}</p>
+    <a class="text-link" href="/">{site.notFound.home}</a>
+  </main>
+</Base>

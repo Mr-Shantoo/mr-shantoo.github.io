@@ -1,0 +1,22 @@
+---
+import site from '../content/site';
+import type { ResearchItem } from '../content/types';
+interface Props { item: ResearchItem; number: number; compact?: boolean }
+const { item, number, compact = false } = Astro.props;
+const separator = item.title.indexOf(': ');
+const title = separator < 0 ? item.title : item.title.slice(0, separator);
+const subtitle = separator < 0 ? undefined : item.title.slice(separator + 2);
+---
+<article class:list={['research-card', { 'research-panel': !compact, 'research-compact-row': compact }]}>
+  <div class="research-header">
+    <p class="mono-label research-label">{site.labels.research} / {String(number).padStart(2, '0')}</p>
+    {item.status && <span class="status-pill">{item.status}</span>}
+  </div>
+  <div class="research-title-block">
+    <h3 class="research-title">{title}</h3>
+    {subtitle !== undefined && <p class="research-subtitle">{subtitle}</p>}
+  </div>
+  {item.venue && <p class="research-venue">{item.venue}</p>}
+  {item.summary && <p class="research-summary">{item.summary}</p>}
+  <ul class="stack-tags research-tags" role="list">{item.tags.map(tag => <li>{tag}</li>)}</ul>
+</article>

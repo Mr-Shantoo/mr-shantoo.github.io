@@ -1,0 +1,636 @@
+{
+  "meta": {
+    "title": "Md. Mine Uddin (Shanto)",
+    "description": "BSc in Computer Science and Engineering at United International University. Research and projects in IoT, machine learning and software supply-chain security."
+  },
+  "wordmark": "SHANTO",
+  "skipLink": "Skip to content",
+  "navigationLabel": "Main navigation",
+  "menu": "Menu",
+  "theme": {
+    "day": "DAY",
+    "night": "NIGHT",
+    "auto": "Auto",
+    "autoLabel": "Auto theme based on local time"
+  },
+  "cv": {
+    "ready": true,
+    "pending": "CV coming soon",
+    "day": "Download CV",
+    "night": "Download CV",
+    "href": "/cv.pdf"
+  },
+  "hero": {
+    "label": "FINAL-YEAR CSE · UIU · DHAKA, BANGLADESH",
+    "heading": "MD. MINE UDDIN",
+    "subtitle": "I build systems that detect what's going wrong before it spreads.",
+    "text": "BSc in Computer Science and Engineering at United International University. Research and projects in IoT, machine learning and software supply-chain security.",
+    "projects": {
+      "day": "View Projects",
+      "night": "View Projects"
+    },
+    "cv": {
+      "day": "Download CV",
+      "night": "Download CV"
+    }
+  },
+  "facts": [
+    {
+      "label": "GRADUATING",
+      "value": "Feb 2027"
+    },
+    {
+      "label": "FOCUS",
+      "value": "AI/ML · Security"
+    },
+    {
+      "label": "BASED IN",
+      "value": "Dhaka, Bangladesh"
+    }
+  ],
+  "labels": {
+    "research": "RESEARCH",
+    "case": "CASE",
+    "details": "View details →",
+    "source": "Source",
+    "role": "My role:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "selectEmail": "Email selected. Copy the selected text.",
+    "captionPrefix": "//"
+  },
+  "sections": [
+    {
+      "id": "about",
+      "type": "about",
+      "day": "About",
+      "night": "About",
+      "paragraphs": [
+        "Final-year BSc student in Computer Science and Engineering at United International University.",
+        "My research and projects focus on IoT and TinyML, machine learning, and software supply-chain security. I am pursuing a career in AI/ML engineering."
+      ]
+    },
+    {
+      "id": "research",
+      "type": "research",
+      "day": "Research",
+      "night": "Research",
+      "items": [
+        {
+          "title": {
+            "text": "Layer by Layer: An Empirical Ablation of Replay Defenses in a Signed Banking API",
+            "allowBlocked": [
+              "replay"
+            ]
+          },
+          "status": "SUBMITTED · UNDER REVIEW",
+          "venue": {
+            "text": "Submitted to the 5th ECCE (CUET), under review",
+            "allowBlocked": [
+              "ECCE"
+            ]
+          },
+          "tags": [
+            "Node.js",
+            "Express",
+            "SQLite",
+            {
+              "text": "Replay defenses",
+              "allowBlocked": [
+                "replay"
+              ]
+            },
+            "Ablation"
+          ],
+          "summary": {
+            "text": "Ablation study of replay defenses in a signed banking API: four defenses, 16 configurations, 11 attack scenarios.",
+            "allowBlocked": [
+              "replay"
+            ]
+          },
+          "slug": "layer-by-layer",
+          "detail": {
+            "reviewed": false,
+            "enabled": false
+          }
+        },
+        {
+          "title": "PackagePolice: Leakage-Controlled Malicious Package Detection for npm and PyPI",
+          "status": "MANUSCRIPT IN PREPARATION",
+          "tags": [
+            "Python",
+            "Static analysis",
+            "CodeBERT",
+            "XGBoost",
+            "SHAP"
+          ],
+          "summary": "Zero-execution malicious package detection for npm and PyPI, with leakage-controlled evaluation.",
+          "slug": "packagepolice",
+          "detail": {
+            "enabled": false,
+            "reviewed": false,
+            "preview": null,
+            "gallery": [],
+            "status": "Manuscript in preparation",
+            "source": {
+              "kind": "private"
+            },
+            "tags": [
+              "Static analysis",
+              "CodeBERT",
+              "XGBoost",
+              "SHAP",
+              "VS Code extension"
+            ],
+            "problem": "Malicious npm and PyPI packages can execute code at install time, so detection has to happen before installation, without running the package.",
+            "approach": "A zero-execution pipeline: secure package extraction, AST-based static analysis, dependency and install-script inspection, CodeBERT embeddings, XGBoost classification and SHAP explanations, delivered as a VS Code extension.",
+            "evidence": "The evaluation audits for data leakage and acquisition-source bias using package-level deduplication, group-aware validation, source-controlled evaluation and cross-ecosystem generalization checks.",
+            "limits": "The manuscript is in preparation and results are not public yet.",
+            "flow": [
+              {
+                "label": "Package (npm / PyPI)"
+              },
+              {
+                "label": "Secure extraction (no execution)"
+              },
+              {
+                "label": "AST + install-script analysis"
+              },
+              {
+                "label": "CodeBERT features"
+              },
+              {
+                "label": "XGBoost classifier"
+              },
+              {
+                "label": "SHAP explanation"
+              },
+              {
+                "label": "VS Code extension"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Carbon-Aware Edge Intelligence: Multi-Objective Scheduling for Sustainable Water Quality Monitoring",
+          "status": "MANUSCRIPT IN PREPARATION",
+          "tags": [
+            "ESP32",
+            "TinyML",
+            "emlearn",
+            "Synthetic data"
+          ],
+          "summary": "RCAS, a carbon-aware scheduler for ESP32 river-monitoring nodes that defers non-urgent transmissions while keeping alerts reliable.",
+          "slug": "carbon-aware-edge-intelligence",
+          "detail": {
+            "enabled": false,
+            "reviewed": false,
+            "preview": null,
+            "gallery": [],
+            "status": "In progress",
+            "source": {
+              "kind": "private"
+            },
+            "tags": [
+              "ESP32",
+              "TinyML",
+              "emlearn",
+              "SDV (CTGAN)",
+              "Python"
+            ],
+            "problem": "Water contamination can go unnoticed until it is downstream. Continuous monitoring on low-power sensor nodes has to balance detection, battery life and energy carbon cost.",
+            "approach": "A decision-tree anomaly detector exported to C with emlearn runs on ESP32 nodes. RCAS, a rule-based carbon-aware scheduler, defers non-critical transmissions to lower-carbon periods while preserving urgent alerts, battery limits and delivery deadlines.",
+            "evidence": "The sensor dataset is synthetic, generated with SDV after comparing four models (CTGAN, TVAE, CopulaGAN, GaussianCopula) and selecting CTGAN, seeded from 25 real field measurements. Alert thresholds follow the Bangladesh DoE Environment Conservation Rules (ECR) 2023.",
+            "limits": "Evaluated on synthetic data and in simulation, using matched carbon-aware and carbon-blind baselines, falsification tests and an offline MILP benchmark. Field validation is pending.",
+            "flowGroups": [
+              {
+                "title": "Data",
+                "steps": [
+                  {
+                    "label": "25 real field measurements"
+                  },
+                  {
+                    "label": "SDV model comparison, CTGAN selected"
+                  },
+                  {
+                    "label": "Synthetic sensor dataset"
+                  }
+                ]
+              },
+              {
+                "title": "On the node",
+                "steps": [
+                  {
+                    "label": "Sensor reading on ESP32"
+                  },
+                  {
+                    "label": "Decision-tree anomaly detector (C via emlearn)"
+                  },
+                  {
+                    "label": "RCAS carbon-aware scheduler (urgent alerts bypass deferral)"
+                  },
+                  {
+                    "label": "Transmission"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "Smartphone-Based Relative Illuminance Estimation",
+          "status": "ONGOING",
+          "tags": [
+            "Image features",
+            "ExtraTrees"
+          ],
+          "slug": "smartphone-relative-illuminance",
+          "detail": {
+            "reviewed": false,
+            "enabled": false
+          },
+          "summary": "Estimating corner-to-center illuminance ratios from a smartphone photo."
+        },
+        {
+          "title": "Paddy Rice Yield Prediction and Smart Irrigation Advisory",
+          "status": "COMPLETED · COURSE PAPER",
+          "tags": [
+            "Remote sensing",
+            "Machine learning",
+            "Agriculture"
+          ],
+          "slug": "paddy-rice-yield",
+          "detail": {
+            "enabled": false,
+            "reviewed": false,
+            "preview": null,
+            "gallery": [],
+            "problem": "TODO(shanto)",
+            "approach": "TODO(shanto)",
+            "evidence": "TODO(shanto)",
+            "limits": "TODO(shanto)"
+          },
+          "summary": "Rice yield prediction from remote sensing, with irrigation recommendations for Bangladesh."
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "type": "projects",
+      "day": "Projects",
+      "night": "Projects",
+      "items": [
+        {
+          "title": "SheSafe",
+          "description": "Women's safety app with SOS alerts, safe routes, danger-zone mapping and volunteer response.",
+          "role": "Contributor",
+          "status": "3RD RUNNER-UP",
+          "tags": [
+            "React Native",
+            "Node.js",
+            "MySQL"
+          ],
+          "repo": "https://github.com/saha-rinto-604/SheSafe",
+          "public": true,
+          "preview": {
+            "src": "src/assets/projects/shesafe/logo.webp",
+            "alt": "SheSafe logo: a purple shield with a woman's silhouette",
+            "captionType": "illustrative"
+          },
+          "slug": "shesafe",
+          "detail": {
+            "enabled": true,
+            "reviewed": false,
+            "preview": {
+              "src": "src/assets/projects/shesafe/logo.webp",
+              "alt": "SheSafe logo: a purple shield with a woman's silhouette",
+              "captionType": "illustrative"
+            },
+            "gallery": [],
+            "role": "Contributor",
+            "status": "3rd Runner-Up, UIU CSE Project Show, Spring 2026",
+            "source": {
+              "kind": "public",
+              "url": "https://github.com/saha-rinto-604/SheSafe"
+            },
+            "tags": [
+              "React Native (Expo)",
+              "TypeScript",
+              "Node.js/Express",
+              "MySQL",
+              "WebSocket"
+            ],
+            "problem": "Women often have no fast, trustworthy way to call for help.",
+            "approach": "A mobile-first emergency platform with SOS alerting, live location sharing, danger-zone mapping and safe-route guidance, plus a community volunteer response flow: discovery and acceptance, live tracking, emergency chat and incident lifecycle management.",
+            "limits": "A course project (Software Engineering); not a deployed or certified emergency service.",
+            "contribution": "Safe-route recommendation, danger-zone mapping and the volunteer response ecosystem."
+          }
+        },
+        {
+          "title": "UniConnect",
+          "description": "JavaFX campus platform with study groups, real-time chat and shared notes.",
+          "role": "Team Lead",
+          "status": "TODO(shanto)",
+          "tags": [
+            "Java",
+            "JavaFX",
+            "MySQL"
+          ],
+          "repo": "https://github.com/Mr-Shantoo/UniConnect",
+          "public": true,
+          "preview": {
+            "src": "src/assets/projects/uniconnect/logo.png",
+            "alt": "UniConnect logo with a graduation cap and campus slogan",
+            "captionType": "illustrative"
+          },
+          "slug": "uniconnect",
+          "detail": {
+            "enabled": true,
+            "reviewed": false,
+            "preview": {
+              "src": "src/assets/projects/uniconnect/logo.png",
+              "alt": "UniConnect logo with a graduation cap and campus slogan",
+              "captionType": "illustrative"
+            },
+            "gallery": [],
+            "role": "Team Lead",
+            "status": "TODO(shanto)",
+            "source": {
+              "kind": "public",
+              "url": "https://github.com/Mr-Shantoo/UniConnect"
+            },
+            "tags": [
+              "Java",
+              "JavaFX (Scene Builder)",
+              "MySQL",
+              "WebSocket"
+            ],
+            "problem": "Students work in isolation across a campus.",
+            "approach": "A desktop platform with real-time WebSocket messaging, study groups, collaborative notes with UniCoin rewards, a reputation leaderboard, and CGPA and tuition calculators. Onboarding uses bcrypt-secured authentication and a DAO-backed data layer.",
+            "limits": "A course project (Advanced Object-Oriented Programming); desktop only.",
+            "contribution": "TODO(shanto)"
+          }
+        },
+        {
+          "title": "FinVision AI",
+          "description": "Student finance app with Bangla/Banglish expense entry, receipt OCR and group splits.",
+          "role": "Team member",
+          "status": "TODO(shanto)",
+          "tags": [
+            "React Native",
+            "Node.js",
+            "MySQL"
+          ],
+          "repo": "https://github.com/Team-Anton/Finvision-3.0",
+          "public": true,
+          "preview": {
+            "src": "src/assets/projects/finvision-ai/dashboard.webp",
+            "alt": "FinVision AI dashboard showing a preview account's budget and spending overview",
+            "captionType": "actual-screenshot"
+          },
+          "slug": "finvision-ai",
+          "detail": {
+            "enabled": true,
+            "reviewed": false,
+            "preview": {
+              "src": "src/assets/projects/finvision-ai/dashboard.webp",
+              "alt": "FinVision AI dashboard showing a preview account's budget and spending overview",
+              "captionType": "actual-screenshot"
+            },
+            "gallery": [],
+            "role": "Team member",
+            "status": "TODO(shanto)",
+            "source": {
+              "kind": "public",
+              "url": "https://github.com/Team-Anton/Finvision-3.0"
+            },
+            "tags": [
+              "React Native (Expo)",
+              "Node.js",
+              "MySQL"
+            ],
+            "problem": "Students often have no clear picture of their own spending.",
+            "approach": "An AI-powered personal finance assistant for students, built by a team (Team Anton) for the Mobile Application Development course. TODO(shanto): confirm the feature list against the repo README before publishing.",
+            "limits": "A course project.",
+            "contribution": "TODO(shanto)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "type": "experience",
+      "day": "Experience",
+      "night": "Experience",
+      "items": [
+        {
+          "date": "Aug 2026",
+          "role": "Volunteer",
+          "org": "IDP Education Bangladesh, IDP Australia Education Roadshow, Dhaka",
+          "text": "Supported university representatives and guided visitors at an international education roadshow."
+        },
+        {
+          "date": "Feb 2024",
+          "role": "Team Lead, HULT Prize On-Campus Round",
+          "org": "United International University",
+          "text": "Led concept development, preparation and competition strategy, and delivered the final pitch that won 2nd Runner-Up."
+        },
+        {
+          "date": "Oct 2023 – Jan 2024",
+          "role": "Academic Grader, Calculus and Linear Algebra (MATH 2183)",
+          "org": "United International University, Dhaka",
+          "text": "Evaluated assignments accurately and consistently, and supported the instructor's academic responsibilities."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "skills",
+      "day": "Skills",
+      "night": "Skills",
+      "verified": false,
+      "verificationNote": "TODO(shanto): confirm skills",
+      "groups": [
+        {
+          "heading": "Detection & ML",
+          "skills": [
+            "Python",
+            "scikit-learn",
+            "XGBoost",
+            "SHAP",
+            "CodeBERT",
+            "SDV"
+          ]
+        },
+        {
+          "heading": "Field hardware",
+          "skills": [
+            "ESP32",
+            "TinyML",
+            "emlearn"
+          ]
+        },
+        {
+          "heading": "Apps & backends",
+          "skills": [
+            "React Native",
+            "Node.js",
+            "Java",
+            "JavaFX",
+            "MySQL"
+          ]
+        },
+        {
+          "heading": "Languages",
+          "skills": [
+            "Python",
+            "Java",
+            "C/C++",
+            "TypeScript/JavaScript"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "type": "education",
+      "day": "Education",
+      "night": "Education",
+      "coursework": {
+        "title": "Relevant coursework",
+        "items": [
+          "Data Structures & Algorithms",
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Data Mining",
+          "Database Management Systems",
+          "Software Engineering",
+          "Digital Image processing"
+        ]
+      },
+      "items": [
+        {
+          "dates": "Oct 2022 – Feb 2027 (expected)",
+          "qualification": "Bachelor of Science in Computer Science and Engineering",
+          "institution": "United International University, Dhaka, Bangladesh",
+          "result": "CGPA 3.82 / 4.00"
+        }
+      ]
+    },
+    {
+      "id": "honors",
+      "type": "honors",
+      "day": "Honors & Awards",
+      "night": "Honors & Awards",
+      "items": [
+        {
+          "title": "3rd Runner-Up, UIU CSE Project Show",
+          "detail": "SheSafe, Software Engineering Lab course"
+        },
+        {
+          "title": "2nd Runner-Up, HULT Prize On-Campus Round 2024",
+          "detail": "United International University (Team Lead)"
+        },
+        {
+          "title": {
+            "text": "50% Merit-Based Scholarship",
+            "allowBlocked": ["%"]
+          },
+          "detail": "United International University (Fall 2023, Spring 2024, Spring 2026, Summer 2026)"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "day": "Contact",
+      "night": "Contact",
+      "email": "md.mineuddin121@gmail.com",
+      "profiles": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/md-mine-uddin/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Mr-Shantoo"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 Md. Mine Uddin",
+    "backToTop": "Back to top"
+  },
+  "todos": {
+    "art": "TODO(shanto): Confirm the supplied skyline artwork is final or replace public/hero/day.webp and night.webp."
+  },
+  "detailLabels": {
+    "backResearch": {
+      "day": "← Back to Research",
+      "night": "← Back to Research"
+    },
+    "backProjects": {
+      "day": "← Back to Projects",
+      "night": "← Back to Projects"
+    },
+    "research": {
+      "day": "RESEARCH /",
+      "night": "RESEARCH /"
+    },
+    "projects": {
+      "day": "PROJECT /",
+      "night": "PROJECT /"
+    },
+    "role": "Role",
+    "stack": "Stack",
+    "source": "Source",
+    "publicSource": "Source on GitHub →",
+    "privateSource": "Source code is private while the work is unpublished.",
+    "previous": "Previous",
+    "next": "Next",
+    "navigation": "Detail page navigation",
+    "headings": {
+      "problem": {
+        "day": "Problem",
+        "night": "Problem"
+      },
+      "approach": {
+        "day": "Approach",
+        "night": "Approach"
+      },
+      "blueprint": {
+        "day": "Blueprint",
+        "night": "Blueprint"
+      },
+      "evidence": {
+        "day": "Evidence",
+        "night": "Evidence"
+      },
+      "limits": {
+        "day": "Limits",
+        "night": "Limits"
+      },
+      "contribution": {
+        "day": "My contribution",
+        "night": "My contribution"
+      }
+    },
+    "captionTypes": {
+      "actual-screenshot": "actual-screenshot",
+      "illustrative": "illustrative",
+      "diagram": "diagram"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The requested page could not be found.",
+    "label": "404",
+    "home": "Back home"
+  },
+  "person": {
+    "name": "Md. Mine Uddin",
+    "url": "https://mr-shantoo.github.io",
+    "alumniOf": "United International University"
+  }
+}

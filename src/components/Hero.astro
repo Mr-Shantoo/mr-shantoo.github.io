@@ -1,0 +1,29 @@
+---
+import site from '../content/site';
+import CvLink from './CvLink.astro';
+const about = site.sections.find(section => section.type === 'about');
+---
+<section class="hero" id="about" aria-labelledby="hero-heading">
+  <div class="hero-art" aria-hidden="true">
+    <picture class="hero-layer art-day"><img src="/hero/day.webp" width="1942" height="809" alt="" fetchpriority="high" /></picture>
+    <picture class="hero-layer art-night"><img src="/hero/night.webp" width="1942" height="809" alt="" decoding="async" /></picture>
+    <div class="hero-overlay"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="hero-content content-width">
+    <p class="eyebrow">{site.hero.label}</p>
+    <div class="short-rule" aria-hidden="true"></div>
+    <h1 id="hero-heading">{site.hero.heading}</h1>
+    <p class="hero-subtitle">{site.hero.subtitle}</p>
+    <div class="hero-description">{about?.type === 'about' ? about.paragraphs.map(paragraph => <p>{paragraph}</p>) : <p>{site.hero.text}</p>}</div>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#projects"><span class="l-day">{site.hero.projects.day}</span><span class="l-night">{site.hero.projects.night}</span></a>
+      <CvLink placement="hero" />
+    </div>
+  </div>
+</section>
+<div class="facts-strip">
+  <dl class="facts content-width">
+    {site.facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+  </dl>
+</div>

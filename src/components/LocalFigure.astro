@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import { resolveImage } from '../content/images';
+import type { LocalImage } from '../content/types';
+interface Props { image: LocalImage; card?: boolean }
+const { image, card = false } = Astro.props;
+const asset = resolveImage(image);
+const width = Math.min(asset.width, 1120);
+const height = Math.round(width * asset.height / asset.width);
+const widths = [...new Set([360, 720, 1120, width].filter(size => size <= width))];
+---
+<figure class:list={['local-figure', { 'card-figure': card }]}>
+  <div class="image-stage" data-project={image.src.split('/')[3]}>
+    <Image src={asset} alt={image.alt} width={width} height={height} widths={widths} sizes={card ? '(max-width: 767px) 100vw, 360px' : '(max-width: 767px) 100vw, 720px'} format="webp" loading="lazy" decoding="async" />
+  </div>
+  {image.caption && <figcaption>{image.caption}</figcaption>}
+</figure>

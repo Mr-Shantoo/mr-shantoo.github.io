@@ -1,0 +1,16 @@
+---
+import site from '../content/site';
+interface Props { placement: 'nav' | 'hero' }
+const { placement } = Astro.props;
+const labels = site.cv;
+---
+{site.cv.ready && site.cv.href && (
+  <a class:list={['button', 'cv-button', { 'nav-cv': placement === 'nav' }]} data-cv-link href={site.cv.href} download="Md_Mine_Uddin_CV.pdf">
+    <span class="l-day">{labels.day}</span><span class="l-night">{labels.night}</span>
+  </a>
+)}
+{!site.cv.ready && placement === 'hero' && (
+  <button class="button cv-button cv-pending" type="button" disabled title={site.cv.pending}>
+    <span class="l-day">{labels.day}</span><span class="l-night">{labels.night}</span>
+  </button>
+)}

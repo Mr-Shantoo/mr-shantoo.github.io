@@ -1,0 +1,10 @@
+---
+interface Props { id: string; number: number; day: string; night: string }
+const { id, number, day, night } = Astro.props;
+---
+<div class="section-heading">
+  <span class="section-number" aria-hidden="true">{String(number).padStart(2, '0')}</span>
+  <div class="section-title">
+    <h2 id={`${id}-heading`}><span class="l-day">{day}</span><span class="l-night">{night}</span></h2>
+  </div>
+</div>

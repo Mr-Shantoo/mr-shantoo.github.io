@@ -1,0 +1,9 @@
+---
+import Detail from '../../layouts/Detail.astro';
+import { getDetails } from '../../content/details';
+export function getStaticPaths() {
+  return getDetails('research').map(entry => ({ params: { slug: entry.item.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Detail entry={entry} />

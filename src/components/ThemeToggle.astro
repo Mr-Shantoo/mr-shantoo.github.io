@@ -1,0 +1,13 @@
+---
+import site from '../content/site';
+---
+<div class="theme-controls">
+  <button class="theme-toggle" type="button" aria-pressed="false" disabled>
+    <svg class="theme-icon" width="32" height="32" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+      <path class="bat-emblem" d="M3 9C11 14 18 15 23 10L26 13 28 4 32 8 36 4 38 13 41 10C46 15 53 14 61 9 59 17 55 20 54 25 49 23 46 25 44 30 39 28 35 32 32 38 29 32 25 28 20 30 18 25 15 23 10 25 9 20 5 17 3 9Z" />
+    </svg>
+    <span class="theme-label"><span class="l-day">{site.theme.day}</span><span class="l-night">{site.theme.night}</span></span>
+  </button>
+  <button class="theme-auto" type="button" aria-label={site.theme.autoLabel} aria-pressed="true" disabled>{site.theme.auto}</button>
+</div>
+<script src="../scripts/theme.js"></script>

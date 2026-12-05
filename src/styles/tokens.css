@@ -1,0 +1,27 @@
+@font-face { font-family: 'Barlow Condensed'; src: url('/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+:root {
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --page-gutter: clamp(1.25rem, 4.3vw, 5rem);
+  /* The supplied day muted/background pair is 4.37:1. Small text needs 4.5:1. */
+  --secondary-ink: color-mix(in srgb, var(--muted) 88%, var(--ink));
+}
+:root[data-theme='day'] {
+  color-scheme: light;
+  --bg: #e6e4e0; --surface: #f3f1ee; --ink: #16171a; --muted: #6b6862;
+  --line: #c9c5bf; --accent: #8f1d22; --on-accent: #ffffff;
+  --card: #f3f1ee; --accent-line: #8f1d22; --pill-bg: #f3f1ee; --atmosphere: #c9c5bf;
+}
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --bg: #0C0E11; --surface: #14181D; --card: #1C2127; --line: #30363D;
+  --ink: #E4DFD8; --muted: #969CA4; --accent: #A62B35; --accent-line: #B3262D;
+  --pill-bg: #361C22; --atmosphere: #222D37; --on-accent: #ffffff;
+}

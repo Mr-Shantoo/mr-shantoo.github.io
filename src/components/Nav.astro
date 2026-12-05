@@ -1,0 +1,73 @@
+---
+import site from '../content/site';
+import ThemeToggle from './ThemeToggle.astro';
+import CvLink from './CvLink.astro';
+const homePrefix = Astro.url.pathname === '/' ? '' : '/';
+---
+<header class="site-header" data-hero-active={homePrefix === '' ? 'true' : undefined}>
+  <div class="nav-shell">
+    <a class="wordmark" href={`${homePrefix}#main`}>{site.wordmark}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+      <span>{site.menu}</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="primary-nav" aria-label={site.navigationLabel}>
+      {site.sections.map(section => (
+        <a href={`${homePrefix}#${section.id}`} data-section-id={section.id} aria-current={homePrefix && Astro.url.pathname.startsWith(`/${section.id}/`) ? 'true' : undefined}><span class="l-day">{section.day}</span><span class="l-night">{section.night}</span></a>
+      ))}
+    </nav>
+    <CvLink placement="nav" />
+    <ThemeToggle />
+  </div>
+</header>
+<script>
+  const menu = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#primary-nav');
+  if (menu instanceof HTMLButtonElement && nav) {
+    document.documentElement.classList.add('js');
+    const header = document.querySelector('.site-header');
+    const hero = document.querySelector('.hero');
+    if (header) {
+      const updateHeaderHeight = () => document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+      updateHeaderHeight();
+      new ResizeObserver(updateHeaderHeight).observe(header);
+    }
+    menu.hidden = false;
+    const close = () => menu.setAttribute('aria-expanded', 'false');
+    menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true')));
+    nav.addEventListener('click', (event) => { if ((event.target as Element).closest('a')) close(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { close(); menu.focus(); } });
+    document.addEventListener('click', (event) => { if (!(event.target as Element).closest('.site-header')) close(); });
+    document.addEventListener('focusin', (event) => { if (!(event.target as Element).closest('.site-header')) close(); });
+    matchMedia('(min-width: 1100px)').addEventListener('change', close);
+    const sectionLinks = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).map(link => ({ link, section: document.getElementById(link.dataset.sectionId || link.hash.slice(1)) })).filter(entry => entry.section);
+    if (sectionLinks.length) {
+      let queued = false;
+      const updateCurrentSection = () => {
+        queued = false;
+        if (hero && header) {
+          header.setAttribute('data-hero-active', String(hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom));
+        }
+        const readingLine = (header?.getBoundingClientRect().bottom || 0) + 48;
+        let current = sectionLinks[0];
+        for (const entry of sectionLinks) {
+          if (entry.section!.getBoundingClientRect().top <= readingLine) current = entry;
+        }
+        if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = sectionLinks[sectionLinks.length - 1];
+        for (const entry of sectionLinks) {
+          if (entry === current) entry.link.setAttribute('aria-current', 'location');
+          else entry.link.removeAttribute('aria-current');
+        }
+      };
+      const scheduleUpdate = () => {
+        if (!queued) { queued = true; requestAnimationFrame(updateCurrentSection); }
+      };
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+      window.addEventListener('pageshow', scheduleUpdate);
+      window.addEventListener('hashchange', scheduleUpdate);
+      const main = document.querySelector('main');
+      if (main) new ResizeObserver(scheduleUpdate).observe(main);
+      updateCurrentSection();
+    }
+  }
+</script>
