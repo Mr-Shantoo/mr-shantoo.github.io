@@ -2,11 +2,17 @@
 import site from '../content/site';
 import CvLink from './CvLink.astro';
 const about = site.sections.find(section => section.type === 'about');
+const education = site.sections.find(section => section.type === 'education');
+const bachelor = education?.type === 'education' ? education.items[0] : undefined;
+const academicFacts = {
+  graduation: bachelor?.dates.match(/–\s*(.*?)\s*\(expected\)/)?.[1],
+  cgpa: bachelor?.result.replace(/^CGPA\s+/, ''),
+};
 ---
 <section class="hero" id="about" aria-labelledby="hero-heading">
   <div class="hero-art" aria-hidden="true">
-    <picture class="hero-layer art-day"><img src="/hero/day.webp" width="1942" height="809" alt="" fetchpriority="high" /></picture>
-    <picture class="hero-layer art-night"><img src="/hero/night.webp" width="1942" height="809" alt="" decoding="async" /></picture>
+    <div class="hero-layer art-day"></div>
+    <div class="hero-layer art-night"></div>
     <div class="hero-overlay"></div>
     <div class="grain"></div>
   </div>
@@ -24,6 +30,6 @@ const about = site.sections.find(section => section.type === 'about');
 </section>
 <div class="facts-strip">
   <dl class="facts content-width">
-    {site.facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+    {site.facts.map(fact => ({ ...fact, value: fact.source ? academicFacts[fact.source] : fact.value })).filter(fact => fact.value).map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
   </dl>
 </div>

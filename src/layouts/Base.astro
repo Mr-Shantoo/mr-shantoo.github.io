@@ -15,11 +15,21 @@ const canonical = new URL(canonicalPath, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       (() => {
+        document.documentElement.classList.add('js');
         let mode = 'auto';
         try { const stored = localStorage.getItem('theme-mode'); if (['auto', 'day', 'night'].includes(stored)) mode = stored; } catch {}
         const hour = new Date().getHours();
         document.documentElement.dataset.theme = mode === 'auto' ? (hour >= 6 && hour < 18 ? 'day' : 'night') : mode;
         document.documentElement.dataset.themeMode = mode;
+        if (location.pathname === '/') {
+          const artwork = document.createElement('link');
+          artwork.rel = 'preload';
+          artwork.as = 'image';
+          artwork.type = 'image/webp';
+          artwork.href = `/hero/${document.documentElement.dataset.theme}.webp`;
+          artwork.fetchPriority = 'high';
+          document.head.append(artwork);
+        }
       })();
     </script>
     <title>{title}</title>
